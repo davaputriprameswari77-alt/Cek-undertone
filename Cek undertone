@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cek Undertone Wajah</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>🎨 Cek Undertone Wajah</h2>
+
+        <label class="upload-box">
+            Upload Foto Wajah
+            <input type="file" id="imageInput" accept="image/*">
+        </label>
+
+        <img id="preview" class="preview" style="display: none;">
+
+        <button onclick="checkUndertone()" class="btn">Cek Undertone</button>
+
+        <div id="result" class="result" style="display:none;"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+/* Background gradient */
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #6a5af9, #8f7bff, #b799ff);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Card putih */
+.container {
+    background: white;
+    width: 380px;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    text-align: center;
+    animation: fadeIn 0.6s ease;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #4b4b4b;
+}
+
+/* Upload box */
+.upload-box {
+    display: block;
+    background: #e8e0ff;
+    border: 2px dashed #8a6cff;
+    padding: 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-bottom: 15px;
+    color: #5439ff;
+    font-weight: bold;
+}
+
+.preview {
+    width: 100%;
+    margin-top: 12px;
+    border-radius: 12px;
+}
+
+/* Button glow */
+.btn {
+    background: #6a5af9;
+    color: white;
+    padding: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+    box-shadow: 0 0 12px rgba(106,90,249,0.6);
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #4f3ff3;
+    box-shadow: 0 0 20px rgba(106,90,249,0.9);
+}
+
+/* Hasil */
+.result {
+    margin-top: 20px;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 17px;
+    color: #333;
+    font-weight: bold;
+    animation: fadeIn 0.6s ease;
+}
+
+/* Warna warm */
+.warm {
+    background: #ffe5c4;
+    border-left: 5px solid #ff9f1c;
+}
+
+/* Warna cool */
+.cool {
+    background: #d6e8ff;
+    border-left: 5px solid #1c7dff;
+}
+
+/* Warna neutral */
+.neutral {
+    background: #e8ffe8;
+    border-left: 5px solid #25b34a;
+}
+
+/* Animasi fade in */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to   {opacity: 1; transform: translateY(0);}
+}
+document.getElementById("imageInput").addEventListener("change", function() {
+    const file = this.files[0];
+    const preview = document.getElementById("preview");
+
+    if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+    }
+});
+
+function checkUndertone() {
+    const preview = document.getElementById("preview");
+    const result = document.getElementById("result");
+
+    if (!preview.src || preview.style.display === "none") {
+        alert("Upload foto terlebih dahulu!");
+        return;
+    }
+
+    // Undertone versi random (simulasi)
+    const undertones = ["Warm", "Cool", "Neutral"];
+    const hasil = undertones[Math.floor(Math.random() * undertones.length)];
+
+    // Reset warna
+    result.className = "result";
+
+    if (hasil === "Warm") {
+        result.classList.add("warm");
+        result.innerHTML = "🔥 Undertone Kamu: <b>Warm</b><br> Cocok warna: emas, peach, coklat, kuning.";
+    } 
+
+    else if (hasil === "Cool") {
+        result.classList.add("cool");
+        result.innerHTML = "❄️ Undertone Kamu: <b>Cool</b><br> Cocok warna: biru, silver, ungu, pink.";
+    } 
+
+    else {
+        result.classList.add("neutral");
+        result.innerHTML = "🌿 Undertone Kamu: <b>Neutral</b><br> Cocok warna: campuran warm dan cool.";
+    }
+
+    result.style.display = "block";
+}
